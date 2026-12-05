@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Hello! Welcome to my  Application."
+    return "Hello! Welcome to my first Application."
 
 @app.route("/about")
 def about():
