@@ -20,8 +20,19 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo 'Running application container for testing'
-                sh 'docker run --rm app:latest'
+                sh '''
+                    docker run -d \
+                --name flask-test \
+                -p 5001:5000 \
+                app:latest
+
+            sleep 5
+
+            curl -f http://localhost:5001/health
+
+            docker stop flask-test
+            docker rm flask-test
+        '''
             }
         }
 
