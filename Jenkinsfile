@@ -18,23 +18,32 @@ pipeline {
             }
         }
 
-        stage('Test') {
-            steps {
-                sh '''
-                    docker run -d \
+       
+stage('Test') {
+    steps {
+        sh '''
+            docker rm -f flask-test || true
+
+            docker run -d \
                 --name flask-test \
                 -p 5001:5000 \
                 app:latest
 
             sleep 5
 
-            curl -f http://localhost:5001/health
+            echo "Checking Flask application..."
 
-            docker stop flask-test
-            docker rm flask-test
+            docker logs flask-test
+
+            curl -f http://host.docker.internal:5001/health
+
+            echo "Flask application is healthy!"
+
+            docker rm -f flask-test
         '''
-            }
-        }
+    }
+}
+
 
         stage('Deploy') {
             steps {
